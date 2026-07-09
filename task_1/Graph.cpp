@@ -293,6 +293,12 @@ void Graph::maxflow(const std::string& source_name, const std::string& sink_name
     Node* source = index_[source_name];
     Node* sink = index_[sink_name];
 
+    // Поток из узла в самого себя равен нулю (иначе алгоритм зациклится)
+    if (source == sink) {
+        std::cout << 0 << "\n";
+        return;
+    }
+
     // Остаточная сеть: residual[u][v] — сколько ещё можно пропустить из u в v.
     // Для каждого ребра u->v заводим прямую ёмкость (вес) и обратную (0).
     std::unordered_map<Node*, std::unordered_map<Node*, long long>> residual;
